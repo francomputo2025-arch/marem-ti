@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="description"
+        content="Portal de soporte tecnológico de MAREM TI">
+  <title>MAREM TI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(
+        145deg, #e0f2fe, #f8fafc
+      );
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #0f172a;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 15px 45px #07598518;
+    }
+
+    .logo {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: #0369a1;
+      display: grid;
+      place-items: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #075985;
+      letter-spacing: 1px;
+    }
+
+    .empresa {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    .separador {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 28px 0;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .descripcion {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .boton {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #0284c7;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .boton:hover {
+      background: #0369a1;
+    }
+
+    .seguridad {
+      margin-top: 18px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #0369a1;
+      line-height: 1.5;
+    }
+
+    footer {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">
+      <svg width="45" height="45"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.6"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="2" y="3" width="20"
+              height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+        <path d="m8 10 3 3 5-6"/>
+      </svg>
+    </div>
+
+    <h1>MAREM TI</h1>
+
+    <p class="empresa">
+      INVERSIONES MAREM
+    </p>
+
+    <hr class="separador">
+
+    <h2>Bienvenido</h2>
+
+    <p class="descripcion">
+      Portal de soporte tecnológico
+      para colaboradores de Inversiones Marem.
+    </p>
+
+    <button class="boton"
+            onclick="ingresar()">
+      Ingresar al portal
+    </button>
+
+    <p class="seguridad">
+      Acceso seguro al sistema corporativo
+    </p>
+
+    <p id="mensaje" role="status"></p>
+
+    <hr class="separador">
+
+    <footer>
+      Departamento de Tecnología<br>
+      MAREM TI · Versión 1.0<br>
+      © 2026 Inversiones Marem
+    </footer>
+
+  </main>
+
+  <script>
+    function ingresar() {
+      document.getElementById("mensaje")
+        .textContent =
+        "Portal en configuración. " +
+        "Próximamente disponible.";
+    }
+  </script>
+
+</body>
+</html>
