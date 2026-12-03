@@ -18,6 +18,17 @@
     .mt-brand-symbol img { display:block; width:100%; height:100%; object-fit:contain; }
   </style>
 <title>MAREM TI · Portal del colaborador</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1b29">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    .mt-ticket-scroll { max-height: 52vh; max-height: 52dvh; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #2587a8 #102b40; }
+    .mt-ticket-scroll > .portal-ticket-card:first-child { margin-top: 0; }
+    .mt-ticket-scroll:focus-visible { outline: 2px solid #24b6e1; outline-offset: 3px; }
+    .mt-ticket-scroll::-webkit-scrollbar { width: 8px; }
+    .mt-ticket-scroll::-webkit-scrollbar-thumb { background: #2587a8; border-radius: 8px; }
+  </style>
 </head>
 <body data-view="portal">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -99,7 +110,14 @@
       </form>
     </div>
   </div>
-  <script src="api.js?v=15"></script>
-<script src="app.js?v=15"></script>
+  <script src="api.js?v=16"></script>
+<script src="app.js?v=16"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA:', err.message));
+      });
+    }
+  </script>
 </body>
 </html>

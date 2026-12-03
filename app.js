@@ -311,6 +311,9 @@ async function renderPortalHome(){
   }
   async function renderPortalTickets(){const tickets=await call('apiListarTickets',state.token);if(state.page!=='mis-tickets')return;const root=$('portalContent');clearNode(root);root.append(element('span','eyebrow','SEGUIMIENTO DE SOPORTE'),element('h2','portal-page-title', 'Mis solicitudes'),element('p','muted-small','Consulta el estado y la atención de los tickets visibles para tu cuenta.'));
     if(!tickets.length){root.append(empty('Todavía no tienes solicitudes.'));root.append(action('Crear mi primer ticket',()=>goPortal('nuevo'),'btn-primary'));return;}
+    const list=element('div','mt-ticket-scroll');
+    list.setAttribute('role','region'); list.setAttribute('aria-label','Lista de solicitudes'); list.tabIndex=0;
+    root.append(list);
     tickets.forEach(t=>{const item=element('div','portal-item portal-ticket-card');item.append(element('strong','',t.asunto),element('small','',t.id+' · '+t.sucursal+' · '+new Date(t.creadoEn).toLocaleDateString('es-SV')));const badges=element('div');badges.style.display='flex';badges.style.gap='6px';badges.style.flexWrap='wrap';badges.append(pill(t.estado),pill(t.prioridad));item.append(badges,element('small','',t.descripcion));
       const btn=action('Ver seguimiento',async()=>{
         btn.disabled=true;
@@ -327,7 +330,7 @@ async function renderPortalHome(){
           comments.forEach(c=>commentsHost.append(element('p','muted-small',c.autor+' · '+new Date(c.fecha).toLocaleString('es-SV')+' — '+c.mensaje)));
           await renderEvidencias(detail,t.id,t.estado!=='CERRADO');
         }catch(e){cleanError(e);}finally{btn.disabled=false;}
-      },'btn-small');btn.style.marginTop='10px';item.append(btn);root.append(item);});
+      },'btn-small');btn.style.marginTop='10px';item.append(btn);list.append(item);});
   }
 
   // MAREM TI · Chat 2.8. Sin servidores externos ni conexiones permanentes.
