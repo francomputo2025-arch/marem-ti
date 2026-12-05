@@ -7,7 +7,7 @@
 
 const MAREM_API = Object.freeze({
 
-  URL: 'https://script.google.com/macros/s/AKfycbwoph_l3F5z0C-ygtWDfKyXLerOUUhTwiQRTMAd_sULpSmiYarIGOkQzmsAzIGqSnv3/exec',
+  URL: 'https://script.google.com/macros/s/AKfycbw2l9W9aLT4iGZ9zUa7E2HAdEEtDZ6MhgmC2eRDb7zTl9Yw7CZzSbvcXY5Jk3B3O03i/exec',
 
   ENABLED: true,
 
