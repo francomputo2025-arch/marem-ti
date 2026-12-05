@@ -4,11 +4,7 @@
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="stylesheet" href="styles.css?v=1">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1d2c">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>MAREM TI · Piloto unificado</title>
+  <link rel="stylesheet" href="styles.css">
   <!-- Cambio visual puntual: no altera el motor de plantillas Apps Script -->
   <style>
     .mt-company-logo-login {
@@ -21,9 +17,20 @@
     }
     .mt-brand-symbol img { display:block; width:100%; height:100%; object-fit:contain; }
   </style>
+<title>MAREM TI · Portal del colaborador</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1b29">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    .mt-ticket-scroll { max-height: 52vh; max-height: 52dvh; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #2587a8 #102b40; }
+    .mt-ticket-scroll > .portal-ticket-card:first-child { margin-top: 0; }
+    .mt-ticket-scroll:focus-visible { outline: 2px solid #24b6e1; outline-offset: 3px; }
+    .mt-ticket-scroll::-webkit-scrollbar { width: 8px; }
+    .mt-ticket-scroll::-webkit-scrollbar-thumb { background: #2587a8; border-radius: 8px; }
+  </style>
 </head>
 <body data-view="portal">
-<div class="mt-pilot-label" role="note">PILOTO UNIFICADO · Acceso restringido · No usar para operación diaria</div>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="ico-ticket" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a4 4 0 0 0 0 8v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a4 4 0 0 0 0-8Z"/><path d="M13 5v2m0 4v2m0 4v2"/></symbol>
@@ -65,52 +72,14 @@
       <p class="muted" id="loginDescriptor">Ingresa con tus credenciales de MAREM TI.</p>
       <form id="loginForm" autocomplete="on">
         <label for="loginUser">Usuario</label>
-        <input id="loginUser" name="username" type="text" minlength="4" maxlength="30" autocapitalize="none" autocomplete="username" placeholder="Ej. tecnico.ti" required>
+        <input id="loginUser" name="username" type="text" minlength="4" maxlength="30" autocapitalize="none" autocomplete="username" placeholder="Ej. tecnico.ti" required disabled>
         <label for="loginPassword">Contraseña</label>
-        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required disabled>
         <p class="form-error" id="loginError" aria-live="polite"></p>
-        <button type="submit" id="loginBtn" class="btn btn-primary btn-full">Ingresar al sistema</button>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-full" disabled>Acceso en preparación</button>
       </form>
       <div class="login-foot"><span>MAREM TI · Etapa 1</span><span>Acceso personal e intransferible</span></div>
     </div>
-  </section>
-
-  <section id="adminShell" class="admin-shell" hidden>
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-logo"><span class="brand-icon mt-brand-symbol"><img src="data:image/jpeg;base64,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" alt="Logo de Inversiones Marem"></span><div><strong>MAREM <span>TI</span></strong><small>Centro de administración</small></div></div>
-      <div class="sidebar-caption"><span class="sidebar-caption-dot"></span> PLATAFORMA CORPORATIVA</div>
-      <nav id="adminNav" class="nav-list" aria-label="Administración TI">
-        <button type="button" data-page="dashboard" class="nav-item selected"><svg class="ic"><use href="#ico-grid"/></svg> Dashboard</button>
-        <button type="button" data-page="tickets" class="nav-item"><svg class="ic"><use href="#ico-ticket"/></svg> Tickets TI</button>
-        <button type="button" data-page="chat" class="nav-item admin-only"><svg class="ic"><use href="#ico-message"/></svg> Chat TI</button>
-        <button type="button" data-page="inventario" class="nav-item"><svg class="ic"><use href="#ico-computer"/></svg> Inventario</button>
-        <button type="button" data-page="redes" class="nav-item"><svg class="ic"><use href="#ico-network"/></svg> Redes y enlaces</button>
-        <button type="button" data-page="bitacora" class="nav-item"><svg class="ic"><use href="#ico-activity"/></svg> Bitácora TI</button>
-        <button type="button" data-page="mantenimientos" class="nav-item"><svg class="ic"><use href="#ico-tool"/></svg> Mantenimientos</button>
-        <div class="nav-category">ADMINISTRACIÓN</div>
-        <button type="button" data-page="usuarios" class="nav-item admin-only"><svg class="ic"><use href="#ico-users"/></svg> Usuarios y permisos</button>
-        <button type="button" data-page="sucursales" class="nav-item"><svg class="ic"><use href="#ico-building"/></svg> Sucursales</button>
-        <button type="button" data-page="reportes" class="nav-item"><svg class="ic"><use href="#ico-chart"/></svg> Reportes</button>
-        <button type="button" data-page="config" class="nav-item"><svg class="ic"><use href="#ico-settings"/></svg> Configuración</button>
-      </nav>
-      <div class="sidebar-system-card"><span class="sidebar-system-indicator"></span><div><strong>Centro de operaciones</strong><small>Gestión y soporte TI</small></div></div>
-      <div class="sidebar-bottom"><div class="avatar">TI</div><div class="identity"><strong id="sideName">Administrador</strong><small id="sideRole">TI</small></div><button type="button" id="logoutAdmin" title="Cerrar sesión" class="icon-button"><svg class="ic"><use href="#ico-logout"/></svg></button></div>
-    </aside>
-    <div class="mobile-overlay" id="sidebarOverlay" hidden></div>
-    <main class="main-content">
-      <header class="topbar">
-        <button type="button" class="icon-button hamburger" id="hamburger" title="Abrir menú"><svg class="ic"><use href="#ico-menu"/></svg></button>
-        <div class="breadcrumbs"><span class="crumb-brand">MAREM TI</span><span class="crumb-sep">/</span><strong id="currentPageLabel">Dashboard</strong></div>
-        <div class="top-actions"><span class="system-online"><span class="online-dot"></span> Plataforma activa</span><span class="top-user" id="topUser">TI</span></div>
-      </header>
-      <div class="workspace">
-        <div class="workspace-heading">
-          <div class="workspace-heading-copy"><span class="kicker"><span class="spark"></span> CENTRAL DE TECNOLOGÍA</span><h1 id="workspaceTitle">Panel general</h1><p id="workspaceDesc">Supervisión y control de las operaciones TI</p></div>
-          <div class="workspace-heading-emblem" aria-hidden="true"><svg class="ic"><use href="#ico-activity"/></svg></div>
-        </div>
-        <div id="adminContent" class="workspace-content"></div>
-      </div>
-    </main>
   </section>
 
   <section id="portalShell" class="portal-shell" hidden>
@@ -141,8 +110,14 @@
       </form>
     </div>
   </div>
-  <script src="api.js?v=1"></script>
-<script src="app.js?v=1"></script>
-<script src="pwa.js?v=1"></script>
+  <script src="api.js?v=16"></script>
+<script src="app.js?v=16"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA:', err.message));
+      });
+    }
+  </script>
 </body>
 </html>
