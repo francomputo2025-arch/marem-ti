@@ -1,49 +1,21 @@
-/**
- * MAREM TI - Cliente API PWA
- * Comunicación con Google Apps Script.
- */
+// MAREM TI 1.3 - API PILOTO UNIFICADO
+const MT_PILOT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwoph_l3F5z0C-ygtWDfKyXLerOUUhTwiQRTMAd_sULpSmiYarIGOkQzmsAzIGqSnv3/exec';
 
-'use strict';
-
-const MAREM_API = Object.freeze({
-
-  URL: 'https://script.google.com/macros/s/AKfycbw2l9W9aLT4iGZ9zUa7E2HAdEEtDZ6MhgmC2eRDb7zTl9Yw7CZzSbvcXY5Jk3B3O03i/exec',
-
-  ENABLED: true,
-
-  async request(accion, ...args) {
-
-    if (!this.ENABLED && accion !== 'ping') {
-      throw new Error('Acceso en preparación.');
-    }
-
-    const response = await fetch(this.URL, {
-      method: 'POST',
-      credentials: 'omit',
-      headers: {
-        'Content-Type': 'text/plain;charset=UTF-8'
-      },
-      body: JSON.stringify({
-        accion: accion,
-        args: args
-      }),
-      cache: 'no-store',
-      redirect: 'follow'
-    });
-
-    if (!response.ok) {
-      throw new Error('Error de conexión: ' + response.status);
-    }
-
-    const result = await response.json();
-
-    if (!result.ok) {
-      throw new Error(
-        result.error || 'No se pudo completar la operación.'
-      );
-    }
-
-    return accion === 'ping' ? result : result.data;
+async function mtHttpBridge(bridge, action, args) {
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(MT_PILOT_ENDPOINT)) {
+    throw new Error('Piloto sin configurar.');
   }
-
-});
+  const response = await fetch(MT_PILOT_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({ bridge, action, args }),
+    credentials: 'omit',
+    redirect: 'follow',
+    cache: 'no-store'
+  });
+  if (!response.ok) throw new Error('Error de conexión con el piloto.');
+  const data = await response.json();
+  if (data.version !== '1.3-piloto') throw new Error('API incorrecta.');
+  if (!data.ok) throw new Error(data.error || 'Operación no disponible en el piloto.');
+  return data.data;
+}
